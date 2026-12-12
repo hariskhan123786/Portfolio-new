@@ -2,7 +2,7 @@
 
 Personal portfolio website of **Haris Khan**, a Full Stack Web Developer based in Quetta, Pakistan.
 
-🌐 **Live site:** https://haris-khan-portfolio-new.vercel.app
+🌐 **Live site:** https://portfolio-new-blush-phi-42.vercel.app
 
 ## About
 
