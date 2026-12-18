@@ -903,22 +903,22 @@
 <style>
 #hkReveal{position:fixed;inset:0;z-index:99999;overflow:hidden;font-family:"Clash Display","Manrope",system-ui,sans-serif;animation:hkKill .6s ease 4.2s forwards}
 @keyframes hkKill{to{opacity:0;visibility:hidden;pointer-events:none}}
-#hkReveal .hk-curtain{position:absolute;top:0;bottom:0;width:50.5%;background:#101410;transition:transform 1s cubic-bezier(.76,0,.24,1)}
+#hkReveal .hk-curtain{position:absolute;top:0;bottom:0;width:50.5%;background:#f2f3ef;transition:transform 1s cubic-bezier(.76,0,.24,1)}
 #hkReveal .hk-curtain.l{left:0}#hkReveal .hk-curtain.r{right:0}
 #hkReveal.open .hk-curtain.l{transform:translateX(-101%)}
 #hkReveal.open .hk-curtain.r{transform:translateX(101%)}
 #hkReveal .hk-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .45s ease,transform .9s cubic-bezier(.76,0,.24,1)}
 #hkReveal.zoom .hk-center{opacity:0;transform:scale(6)}
-#hkReveal .hk-mono{font-size:clamp(90px,22vw,190px);font-weight:700;line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px #c8f169;text-shadow:0 0 60px rgba(200,241,105,.25)}
-#hkReveal .hk-name{display:flex;gap:.35em;color:#f2f3ef;font-weight:600;letter-spacing:.45em;font-size:clamp(11px,2.4vw,15px);text-transform:uppercase;padding-left:.45em}
-#hkReveal .hk-name span{color:#f2f3ef!important;opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+#hkReveal .hk-mono{font-size:clamp(90px,22vw,190px);font-weight:700;line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2.5px #0a1128;text-shadow:0 0 60px rgba(37,99,235,.18)}
+#hkReveal .hk-name{display:flex;gap:.35em;color:#0a1128;font-weight:600;letter-spacing:.45em;font-size:clamp(11px,2.4vw,15px);text-transform:uppercase;padding-left:.45em}
+#hkReveal .hk-name span{color:#0a1128!important;opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
 #hkReveal .hk-name span.in{opacity:1;transform:none}
 @keyframes hkLetter{to{opacity:1;transform:none}}
-#hkReveal .hk-bar{width:min(300px,60vw);height:2px;background:rgba(242,243,239,.18);border-radius:2px;overflow:hidden}
-#hkReveal .hk-bar i{display:block;height:100%;width:0;background:#c8f169}
-#hkReveal .hk-count{position:absolute;right:5vw;bottom:4vh;color:#f2f3ef;font-size:clamp(56px,12vw,110px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;transition:opacity .4s ease}
-#hkReveal .hk-count small{color:#c8f169;font-size:.35em;vertical-align:top}
-#hkReveal .hk-tag{position:absolute;left:5vw;bottom:5vh;color:rgba(242,243,239,.65);letter-spacing:.3em;font-size:11px;text-transform:uppercase;transition:opacity .4s ease}
+#hkReveal .hk-bar{width:min(300px,60vw);height:3px;background:rgba(10,17,40,.12);border-radius:2px;overflow:hidden}
+#hkReveal .hk-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#2563eb,#1d4ed8);border-radius:3px}
+#hkReveal .hk-count{position:absolute;right:5vw;bottom:4vh;color:#0a1128;font-size:clamp(56px,12vw,110px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;transition:opacity .4s ease}
+#hkReveal .hk-count small{color:#2563eb;font-size:.35em;vertical-align:top}
+#hkReveal .hk-tag{position:absolute;left:5vw;bottom:5vh;color:#2563eb;font-family:"JetBrains Mono",monospace;font-weight:600;letter-spacing:.3em;font-size:11px;text-transform:uppercase;transition:opacity .4s ease}
 #hkReveal.zoom .hk-count,#hkReveal.zoom .hk-tag{opacity:0}
 html.hk-lock,html.hk-lock body{overflow:hidden!important}
 .hk-hero-in .hero-copy>*{animation:hkUp .9s cubic-bezier(.22,1,.36,1) both}
@@ -933,6 +933,19 @@ html.hk-lock,html.hk-lock body{overflow:hidden!important}
 .hk-img.hk-on{clip-path:inset(0 0 0% 0);transform:scale(1)}
 .hk-rise{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}
 .hk-rise.hk-on{opacity:1;transform:none}
+
+/* Polish pass 2026-12-18: reveal matched to site palette + global refinements */
+#hkReveal .hk-center::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 520px at 85% -120px,rgba(59,130,246,.16),transparent 60%),radial-gradient(800px 480px at -10% 30%,rgba(56,189,248,.12),transparent 60%);background-image:linear-gradient(rgba(10,17,40,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(10,17,40,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(70% 60% at 50% 45%,#000,transparent);pointer-events:none}
+#hkReveal .hk-mono{position:relative}
+#hkReveal .hk-mono::after{content:"";position:absolute;right:-.18em;bottom:.08em;width:.14em;height:.14em;border-radius:50%;background:#2563eb;box-shadow:0 0 0 .05em rgba(37,99,235,.18)}
+::selection{background:#2563eb;color:#fff}
+:focus-visible{outline:3px solid rgba(37,99,235,.55);outline-offset:3px;border-radius:6px}
+html{scrollbar-color:#2563eb #e7eae2}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:#e7eae2}::-webkit-scrollbar-thumb{background:linear-gradient(#38bdf8,#2563eb);border-radius:99px;border:2px solid #e7eae2}
+.proj,.build,.impact-card,.step,.skill{transition:box-shadow .35s ease}
+.proj:hover,.build:hover,.impact-card:hover{box-shadow:0 30px 70px rgba(10,17,40,.16)}
+img{image-rendering:auto}
+@media(max-width:720px){#hkReveal .hk-count{font-size:64px}#hkReveal .hk-tag{bottom:13vh}}
 @media (prefers-reduced-motion:reduce){#hkReveal{display:none}}
 </style>
 <div id="hkReveal" aria-hidden="true">
