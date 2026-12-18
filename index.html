@@ -1054,6 +1054,63 @@ footer{border-top:3px solid transparent;border-image:linear-gradient(90deg,#38bd
   .band-card:hover{transform:none}
 }
 @media (prefers-reduced-motion:reduce){.band-card{transition:none}}
+
+/* ===== VIP smooth + readable polish 2026-12-19 ===== */
+/* Readability: darker body grey everywhere (white bg par halka grey fix) */
+:root{--muted:#3d4e63;--line:#cfd9e6}
+p,li,span,small{color:inherit}
+.lede,.sec-head p,.build-body p,.row p,.step p,.proj-body p,.more-item span,.xp-card>p,.xp-card ul,
+.spot-feature p,.journey-card p,.live-panel p,.feat li,.prep-body p,.prep-stats span,.step .get,
+.skill p,.faq-item .answer,.pend p,.panel .hint,.stat span,.also,.orbit-hint,.scroll-cue,
+.tide-hint,.tide-meta span,.about p,.principles span,.cta-panel p,.spot-visual p{color:#3d4e63}
+.tide-hint{font-weight:600}
+.chip,.opt{color:#26364c}
+.mock .bar em,.code-bar span,.output h3{color:#42536a}
+.c{color:#42536a}
+h1 .outline{-webkit-text-stroke-color:#4c6282}
+/* Dark sections: halka grey -> saaf readable */
+.foot-cta p,.foot-brand p,.foot-status p{color:#bccde4}
+.foot-bar{color:#a9bcd4}
+.foot-col a{color:#c7d6ea}
+.band-head p,.band-card p{color:#c9d9ef}
+.band-meta{color:#8fd8ff}
+.impact-card span{opacity:1}
+/* Smooth feel */
+html{scroll-padding-top:96px;-webkit-tap-highlight-color:transparent}
+body{text-rendering:optimizeLegibility}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+section[id],div[id]{scroll-margin-top:96px}
+a,button,.btn,.opt,.chip{transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,background-color .28s ease,border-color .28s ease,color .28s ease}
+.btn:active,.opt:active{transform:translateY(1px) scale(.985)}
+.proj,.build,.impact-card,.step,.skill,.tide-card,.faq-item,.xp-card{
+  transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease,border-color .45s ease;
+  border-color:#d3deeb}
+@media(hover:hover) and (pointer:fine){
+  .proj:hover,.build:hover,.impact-card:hover,.step:hover,.skill:hover,.xp-card:hover{
+    transform:translateY(-6px);border-color:#a9c3ea;
+    box-shadow:0 34px 72px rgba(11,18,32,.16),0 4px 14px rgba(29,78,216,.08)}
+  .tide-card:hover{border-color:#a9c3ea;box-shadow:0 36px 80px rgba(11,18,32,.18)}
+}
+.build-img img,.proj-visual img,.tide-card img,.impact-img img{transition:transform .9s cubic-bezier(.16,.84,.28,1)}
+/* VIP depth: soft mesh + card sheen, no heavy loops */
+body{background:
+  radial-gradient(1100px 520px at 92% -120px,rgba(56,189,248,.13),transparent 60%),
+  radial-gradient(900px 500px at -12% 18%,rgba(249,115,22,.07),transparent 60%),
+  linear-gradient(180deg,#fcfdff 0,#f5f7fa 460px,#f7f9fc 100%)}
+.sec-head h2{position:relative}
+.tag{font-weight:700;color:#1d4ed8}
+header .nav{border-radius:18px}
+img{max-width:100%}
+::selection{background:#1d4ed8;color:#fff}
+@media(max-width:720px){
+  html{scroll-padding-top:82px}
+  .lede{font-size:1.12rem}
+  .sec-head p{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .proj,.build,.impact-card,.step,.skill,.tide-card,.faq-item,.xp-card,a,button{transition:none}
+}
 </style>
 <div id="hkReveal" aria-hidden="true">
   <div class="hk-curtain l"></div><div class="hk-curtain r"></div>
