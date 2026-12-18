@@ -899,6 +899,53 @@
 </style>
 </head>
 <body>
+<!-- Premium reveal system: counter preloader + logo cutout zoom + curtain + letter grid + portfolio zoom + rapid image reveal -->
+<style>
+#hkReveal{position:fixed;inset:0;z-index:99999;overflow:hidden;font-family:"Clash Display","Manrope",system-ui,sans-serif;animation:hkKill .6s ease 4.2s forwards}
+@keyframes hkKill{to{opacity:0;visibility:hidden;pointer-events:none}}
+#hkReveal .hk-curtain{position:absolute;top:0;bottom:0;width:50.5%;background:#101410;transition:transform 1s cubic-bezier(.76,0,.24,1)}
+#hkReveal .hk-curtain.l{left:0}#hkReveal .hk-curtain.r{right:0}
+#hkReveal.open .hk-curtain.l{transform:translateX(-101%)}
+#hkReveal.open .hk-curtain.r{transform:translateX(101%)}
+#hkReveal .hk-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .45s ease,transform .9s cubic-bezier(.76,0,.24,1)}
+#hkReveal.zoom .hk-center{opacity:0;transform:scale(6)}
+#hkReveal .hk-mono{font-size:clamp(90px,22vw,190px);font-weight:700;line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px #c8f169;text-shadow:0 0 60px rgba(200,241,105,.25)}
+#hkReveal .hk-name{display:flex;gap:.35em;color:#f2f3ef;font-weight:600;letter-spacing:.45em;font-size:clamp(11px,2.4vw,15px);text-transform:uppercase;padding-left:.45em}
+#hkReveal .hk-name span{color:#f2f3ef!important;opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+#hkReveal .hk-name span.in{opacity:1;transform:none}
+@keyframes hkLetter{to{opacity:1;transform:none}}
+#hkReveal .hk-bar{width:min(300px,60vw);height:2px;background:rgba(242,243,239,.18);border-radius:2px;overflow:hidden}
+#hkReveal .hk-bar i{display:block;height:100%;width:0;background:#c8f169}
+#hkReveal .hk-count{position:absolute;right:5vw;bottom:4vh;color:#f2f3ef;font-size:clamp(56px,12vw,110px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;transition:opacity .4s ease}
+#hkReveal .hk-count small{color:#c8f169;font-size:.35em;vertical-align:top}
+#hkReveal .hk-tag{position:absolute;left:5vw;bottom:5vh;color:rgba(242,243,239,.65);letter-spacing:.3em;font-size:11px;text-transform:uppercase;transition:opacity .4s ease}
+#hkReveal.zoom .hk-count,#hkReveal.zoom .hk-tag{opacity:0}
+html.hk-lock,html.hk-lock body{overflow:hidden!important}
+.hk-hero-in .hero-copy>*{animation:hkUp .9s cubic-bezier(.22,1,.36,1) both}
+.hk-hero-in .hero-copy>*:nth-child(2){animation-delay:.08s}
+.hk-hero-in .hero-copy>*:nth-child(3){animation-delay:.16s}
+.hk-hero-in .hero-copy>*:nth-child(4){animation-delay:.24s}
+.hk-hero-in .hero-copy>*:nth-child(5){animation-delay:.32s}
+.hk-hero-in .stage{animation:hkZoom 1.4s cubic-bezier(.22,1,.36,1) both}
+@keyframes hkUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes hkZoom{from{opacity:0;transform:scale(1.18)}to{opacity:1;transform:scale(1)}}
+.hk-img{clip-path:inset(0 0 100% 0);transform:scale(1.12);transition:clip-path 1s cubic-bezier(.76,0,.24,1),transform 1.2s cubic-bezier(.22,1,.36,1)}
+.hk-img.hk-on{clip-path:inset(0 0 0% 0);transform:scale(1)}
+.hk-rise{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.hk-rise.hk-on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#hkReveal{display:none}}
+</style>
+<div id="hkReveal" aria-hidden="true">
+  <div class="hk-curtain l"></div><div class="hk-curtain r"></div>
+  <div class="hk-center">
+    <div class="hk-mono">HK</div>
+    <div class="hk-name" id="hkName"></div>
+    <div class="hk-bar"><i id="hkBarFill"></i></div>
+  </div>
+  <div class="hk-tag">Full Stack Developer</div>
+  <div class="hk-count"><span id="hkNum">0</span><small>%</small></div>
+</div>
+
 <div id="scrollProgress" aria-hidden="true"></div>
 
 <header id="siteHeader">
@@ -1927,6 +1974,60 @@ harisKhan.<span class="p">build</span>(yourIdea); <span class="cursor"></span></
       }
     })();
   })();
+</script>
+<script>
+(function(){
+  var overlay=document.getElementById('hkReveal');
+  if(!overlay)return;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced){overlay.remove();return;}
+  document.documentElement.classList.add('hk-lock');
+  var name=document.getElementById('hkName');
+  'HARIS KHAN'.split('').forEach(function(ch,i){
+    var s=document.createElement('span');
+    s.textContent=ch===' '?'\u00a0':ch;
+    name.appendChild(s);
+    setTimeout(function(){s.classList.add('in');},150+i*60);
+  });
+  var num=document.getElementById('hkNum'),bar=document.getElementById('hkBarFill');
+  var start=null,dur=1500,done=false;
+  function finish(){
+    if(done)return;done=true;
+    overlay.classList.add('zoom');
+    setTimeout(function(){
+      overlay.classList.add('open');
+      document.documentElement.classList.remove('hk-lock');
+      var hero=document.getElementById('hero');
+      if(hero){hero.classList.add('hk-hero-in');setTimeout(function(){hero.classList.remove('hk-hero-in');},1900);}
+      setTimeout(function(){overlay.remove();},1100);
+    },480);
+  }
+  function tick(t){
+    if(done)return;
+    if(!start)start=t;
+    var p=Math.min(1,(t-start)/dur);
+    var eased=1-Math.pow(1-p,3);
+    var v=Math.round(eased*100);
+    num.textContent=v;bar.style.width=v+'%';
+    if(p<1)requestAnimationFrame(tick);else finish();
+  }
+  requestAnimationFrame(tick);
+  overlay.addEventListener('click',finish);
+  setTimeout(finish,3500);
+  // Rapid image reveal + rise on scroll
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('hk-on');io.unobserve(en.target);}
+    });
+  },{threshold:0.18,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('#work img,#spotlight img,#about img,.stage img').forEach(function(img){
+    if(img.closest('.status'))return;
+    img.classList.add('hk-img');io.observe(img);
+  });
+  document.querySelectorAll('section h2, section .eyebrow').forEach(function(el){
+    el.classList.add('hk-rise');io.observe(el);
+  });
+})();
 </script>
 </body>
 </html>
